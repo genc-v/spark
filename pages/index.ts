@@ -168,18 +168,6 @@ function featureCard(icon: string, title: string, desc: string) {
   )
 }
 
-function stat(value: string, label: string) {
-  return div({ class: 'flex flex-col items-center gap-1 px-6' }, [
-    span(
-      {
-        class: 'text-[28px] font-black font-mono text-[var(--c-accent)] tabular-nums leading-none',
-      },
-      [value]
-    ),
-    span({ class: 'text-[11px] text-[var(--c-dim)] font-medium tracking-wide' }, [label]),
-  ])
-}
-
 export default (_state: State, _emit: Emit) => {
   return div({ class: 'min-h-screen flex flex-col' }, [
     Header(),
@@ -195,7 +183,7 @@ export default (_state: State, _emit: Emit) => {
       },
       [
         div({ class: 'flex flex-col items-center gap-6 max-w-2xl' }, [
-          heroBadge('TypeScript · Zero dependencies · ~500 lines'),
+          heroBadge('TypeScript · Zero dependencies'),
 
           h1(
             {
@@ -296,39 +284,6 @@ export default (_state: State, _emit: Emit) => {
     // ── Features ─────────────────────────────────────────────────────────
     section({ class: 'relative z-10 bg-[var(--c-bg)] px-6 pb-20' }, [
       div({ class: 'max-w-5xl mx-auto' }, [
-        // Stats bar
-        div(
-          {
-            class:
-              'flex flex-wrap justify-center gap-0 mb-16 rounded-xl border border-[var(--c-border)] bg-[var(--c-card)] divide-x divide-[var(--c-border)] overflow-hidden',
-          },
-          [
-            div(
-              {
-                class: 'flex-1 flex items-center justify-center py-6 min-w-[120px]',
-              },
-              [stat('~500', 'lines of code')]
-            ),
-            div(
-              {
-                class: 'flex-1 flex items-center justify-center py-6 min-w-[120px]',
-              },
-              [stat('0', 'dependencies')]
-            ),
-            div(
-              {
-                class: 'flex-1 flex items-center justify-center py-6 min-w-[120px]',
-              },
-              [stat('O(n)', 'reconciliation')]
-            ),
-            div(
-              {
-                class: 'flex-1 flex items-center justify-center py-6 min-w-[120px]',
-              },
-              [stat('60fps', 'animation cap')]
-            ),
-          ]
-        ),
 
         // Feature grid
         h2(
