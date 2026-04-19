@@ -284,7 +284,6 @@ export default (_state: State, _emit: Emit) => {
     // ── Features ─────────────────────────────────────────────────────────
     section({ class: 'relative z-10 bg-[var(--c-bg)] px-6 pb-20' }, [
       div({ class: 'max-w-5xl mx-auto' }, [
-
         // Feature grid
         h2(
           {
