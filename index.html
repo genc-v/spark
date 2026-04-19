@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spark — Tiny Fast Virtual DOM</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      /* ── Theme tokens ── */
+      :root {
+        --c-bg: #ffffff;
+        --c-bg2: #f5f5f7;
+        --c-bg3: #eeeef2;
+        --c-text: #1a1a2e;
+        --c-dim: #6b6b80;
+        --c-border: #e0e0e8;
+        --c-accent: #7c3aed;
+        --c-accent2: #a78bfa;
+        --c-link: #7c3aed;
+        --c-card: #ffffff;
+        --c-card-h: #f8f8fa;
+        --c-code: #f5f5f7;
+        --c-code-t: #4a4a5a;
+        --c-ok: #22c55e;
+        --c-err: #ef4444;
+        --c-warn: #f59e0b;
+      }
+      .dark {
+        --c-bg: #09090b;
+        --c-bg2: #111114;
+        --c-bg3: #18181e;
+        --c-text: #e4e4ed;
+        --c-dim: #7e7e96;
+        --c-border: #1e1e28;
+        --c-accent: #8b5cf6;
+        --c-accent2: #c4b5fd;
+        --c-link: #a78bfa;
+        --c-card: #111114;
+        --c-card-h: #18181e;
+        --c-code: #0c0c10;
+        --c-code-t: #7e7e96;
+        --c-ok: #4ade80;
+        --c-err: #f87171;
+        --c-warn: #fbbf24;
+      }
+
+      html {
+        background: var(--c-bg);
+        color: var(--c-text);
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        font-family:
+          'Inter',
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      * {
+        transition:
+          background-color 0.15s,
+          border-color 0.15s,
+          color 0.15s,
+          box-shadow 0.15s;
+      }
+
+      /* ── Animations ── */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 24px rgba(139, 92, 246, 0.15);
+        }
+        50% {
+          box-shadow: 0 0 48px rgba(139, 92, 246, 0.3);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .anim-fade {
+        animation: fadeIn 0.5s ease-out both;
+      }
+      .anim-up {
+        animation: slideUp 0.55s ease-out both;
+      }
+      .anim-scale {
+        animation: scaleIn 0.4s ease-out both;
+      }
+      .anim-glow {
+        animation: glow 3s ease-in-out infinite;
+      }
+      .anim-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .anim-gradient {
+        background-size: 200% 200%;
+        animation: gradient 6s ease infinite;
+      }
+      .anim-shimmer {
+        background-size: 200% 100%;
+        animation: shimmer 2s linear infinite;
+      }
+      .d1 {
+        animation-delay: 0.08s;
+      }
+      .d2 {
+        animation-delay: 0.16s;
+      }
+      .d3 {
+        animation-delay: 0.24s;
+      }
+      .d4 {
+        animation-delay: 0.32s;
+      }
+      .d5 {
+        animation-delay: 0.4s;
+      }
+      .d6 {
+        animation-delay: 0.48s;
+      }
+
+      /* ── Scrollbar ── */
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--c-border);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--c-dim);
+      }
+
+      /* ── Code highlight inside pre ── */
+      pre code {
+        background: none !important;
+        padding: 0 !important;
+      }
+
+      /* ── Rerender Flash ── */
+      @keyframes rerender-pulse {
+        0% {
+          box-shadow: inset 0 0 0 2px rgba(234, 179, 8, 0.8);
+          background-color: rgba(234, 179, 8, 0.15);
+        }
+        100% {
+          box-shadow: inset 0 0 0 2px transparent;
+          background-color: transparent;
+        }
+      }
+      body.show-rerenders .rerender-flash {
+        animation: rerender-pulse 0.4s ease-out;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <div id="app"></div>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>
