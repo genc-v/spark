@@ -183,7 +183,7 @@ export default (_state: State, _emit: Emit) => {
       },
       [
         div({ class: 'flex flex-col items-center gap-6 max-w-2xl' }, [
-          heroBadge('TypeScript · Zero dependencies'),
+          heroBadge('TypeScript · Zero dependencies · ~500 lines'),
 
           h1(
             {
@@ -204,7 +204,7 @@ export default (_state: State, _emit: Emit) => {
               class:
                 'text-[15px] text-[var(--c-dim)] font-medium tracking-widest uppercase m-0 letter-spacing-wider',
             },
-            ['Tiny Fast Virtual DOM']
+            ['No hooks. No magic.']
           ),
 
           p(
@@ -212,7 +212,7 @@ export default (_state: State, _emit: Emit) => {
               class: 'text-[15px] text-[var(--c-text)] opacity-70 leading-7 m-0 max-w-lg',
             },
             [
-              'A hand-rolled virtual DOM framework — full reconciliation, file-based routing, and closure components — in a single file you can read in an afternoon.',
+              'A hand-rolled virtual DOM framework with closure components, file-based routing, and full reconciliation. Small enough to read in an afternoon, honest enough to show you everything.',
             ]
           ),
 
