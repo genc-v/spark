@@ -94,6 +94,7 @@ function createHeader() {
               navLink('/', 'home'),
               navLink('/docs', 'docs'),
               navLink('/examples', 'examples'),
+              navLink('/playground', 'playground'),
             ]),
 
             div({ class: 'flex-1 sm:hidden' }, []),
@@ -130,6 +131,7 @@ function createHeader() {
               navLink('/', 'home'),
               navLink('/docs', 'docs'),
               navLink('/examples', 'examples'),
+              navLink('/playground', 'playground'),
               div({ class: 'h-px bg-[var(--c-border)]' }, []),
               rerendersBtn(true),
             ]
